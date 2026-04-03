@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "405315270222",
+    "project_id": "eatapp-f792e",
+    "storage_bucket": "eatapp-f792e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405315270222:android:acf352262a893b45c1f51f",
+        "android_client_info": {
+          "package_name": "com.eat.eatcustomer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGvYSMtGawOJ-FJV21Lj4fXO_eaJj2_nw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405315270222:android:ab3b197bbe05b404c1f51f",
+        "android_client_info": {
+          "package_name": "com.eat.kitchen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGvYSMtGawOJ-FJV21Lj4fXO_eaJj2_nw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

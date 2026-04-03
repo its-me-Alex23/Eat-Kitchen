@@ -1,0 +1,20 @@
+import 'package:eat_kitchen/api/api_client.dart';
+import 'package:eat_kitchen/interface/repository_interface.dart';
+import 'package:image_picker/image_picker.dart';
+
+abstract class AuthRepositoryInterface implements RepositoryInterface {
+  Future<dynamic> login(String? email, String password);
+  Future<bool> saveUserToken(String token, String zoneTopic);
+  Future<dynamic> updateToken({String notificationDeviceToken = ''});
+  bool isLoggedIn();
+  Future<bool> clearSharedData();
+  Future<void> saveUserCredentials(String number, String password);
+  String getUserNumber();
+  String getUserPassword();
+  Future<bool> clearUserCredentials();
+  String getUserToken();
+  void setNotificationActive(bool isActive);
+  Future<dynamic> toggleRestaurantClosedStatus();
+  Future<dynamic> registerRestaurant(Map<String, String> data, XFile? logo,
+      XFile? cover, List<MultipartDocument> additionalDocument);
+}

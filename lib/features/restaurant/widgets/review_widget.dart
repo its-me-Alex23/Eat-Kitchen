@@ -1,0 +1,107 @@
+import 'package:eat_kitchen/common/widgets/custom_image_widget.dart';
+import 'package:eat_kitchen/common/widgets/rating_bar_widget.dart';
+import 'package:eat_kitchen/features/splash/controllers/splash_controller.dart';
+import 'package:eat_kitchen/features/restaurant/domain/models/review_model.dart';
+import 'package:eat_kitchen/util/dimensions.dart';
+import 'package:eat_kitchen/util/styles.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class ReviewWidget extends StatelessWidget {
+  final ReviewModel review;
+  final bool hasDivider;
+  final bool fromRestaurant;
+  const ReviewWidget(
+      {super.key,
+      required this.review,
+      required this.hasDivider,
+      required this.fromRestaurant});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+      Container(
+        margin: EdgeInsets.only(bottom: 10),
+        padding: EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0xfff0f0f0),
+              offset: Offset(0, 2),
+              blurRadius: 2.0,
+              spreadRadius: 2.0,
+            ),
+          ],
+        ),
+        child: Row(children: [
+          ClipOval(
+            child: CustomImageWidget(
+              image:
+                  '${fromRestaurant ? Get.find<SplashController>().configModel!.baseUrls!.productImageUrl : Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${fromRestaurant ? review.foodImage : review.customer != null ? review.customer!.image : ''}',
+              height: 70,
+              width:70,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+          Expanded(
+              child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                Text(
+                  fromRestaurant
+                      ? review.foodName!
+                      : review.customer != null
+                          ? '${review.customer != null ? review.customer!.fName : ''} ${review.customer != null ? review.customer!.lName : ''}'
+                          : 'customer_not_found'.tr,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: robotoMedium.copyWith(
+                      fontSize: Dimensions.fontSizeSmall,
+                      color: review.customer != null
+                          ? Theme.of(context)
+                              .textTheme
+                              .displayLarge!
+                              .backgroundColor
+                          : Theme.of(context).disabledColor),
+                ),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                RatingBarWidget(
+                    rating: review.rating!.toDouble(),
+                    ratingCount: null,
+                    size: 15),
+                fromRestaurant
+                    ? Text(
+                        review.customerName != null
+                            ? review.customerName!
+                            : 'customer_not_found'.tr,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: robotoMedium.copyWith(
+                            fontSize: Dimensions.fontSizeExtraSmall,
+                            color: review.customer != null
+                                ? Theme.of(context).textTheme.displayLarge
+                                    as Color?
+                                : Theme.of(context).disabledColor),
+                      )
+                    : const SizedBox(),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                Text(review.comment!,
+                    style: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeExtraSmall,
+                        color: Theme.of(context).disabledColor)),
+              ])),
+        ]),
+      ),
+      // hasDivider
+      //     ? Padding(
+      //         padding: const EdgeInsets.only(left: 70),
+      //         child: Divider(color: Theme.of(context).disabledColor),
+      //       )
+      //     : const SizedBox(),
+    ]);
+  }
+}
